@@ -1,20 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { MovieService } from '../../core/services/movie.service';
 import { Movie } from '../../core/models/movie.model';
 import { MOVIE_CATEGORIES, MovieCategory } from '../../core/models/movie-category';
 import { MovieRow } from '../../shared/components/movie-row/movie-row';
-
+import { HeroCarousel } from '../../shared/components/hero-carousel/hero-carousel';
 import { ErrorState } from '../../shared/components/error-state/error-state';
-import { RatingBadge } from '../../shared/components/rating-badge/rating-badge';
 import { LoadingSkeleton } from '../../shared/components/loading-skeleton/.loading-skeleton';
+
+const HERO_SLIDES = 5; // how many trending movies the hero carousel shows
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MovieRow, LoadingSkeleton, ErrorState, RatingBadge],
-  templateUrl:'./home.html',
+  imports: [MovieRow, HeroCarousel, LoadingSkeleton, ErrorState],
+  templateUrl: './home.html',
 })
 export class Home {
   private movieService = inject(MovieService);
@@ -34,8 +34,12 @@ export class Home {
   isLoading = signal(true);
   errorMessage = signal<string | null>(null);
 
-  // The hero banner shows the first trending movie that has a backdrop image
-  heroMovie = computed(() => this.lists().trending.find((movie) => movie.backdrop_path) ?? null);
+  // The carousel shows the first trending movies that have a backdrop image
+  heroMovies = computed(() =>
+    this.lists()
+      .trending.filter((movie) => movie.backdrop_path)
+      .slice(0, HERO_SLIDES),
+  );
 
   constructor() {
     this.loadMovies();
@@ -69,9 +73,5 @@ export class Home {
         this.isLoading.set(false);
       },
     });
-  }
-
-  backdropUrl(path: string | null): string {
-    return this.movieService.getBackdropUrl(path);
   }
 }

@@ -1,0 +1,116 @@
+@if (movies().length > 0) {
+  <section
+    class="relative mb-10 h-[60vh] min-h-96 overflow-hidden"
+    aria-roledescription="carousel"
+    aria-label="Trending movies"
+    (pointerenter)="onPointerEnter($event)"
+    (pointerleave)="isHovered.set(false)"
+    (focusin)="onFocusIn($event)"
+    (focusout)="hasFocus.set(false)"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+    (keydown.arrowleft)="previous()"
+    (keydown.arrowright)="next()"
+  >
+    <!-- Screen readers announce slide changes only when autoplay is paused -->
+    <div [attr.aria-live]="isPaused() ? 'polite' : 'off'">
+      @for (movie of movies(); track movie.id; let i = $index) {
+        <!-- All slides are stacked on top of each other. Only the active one is visible. -->
+        <div
+          class="absolute inset-0 transition-opacity duration-1000 motion-reduce:transition-none"
+          [class.opacity-100]="i === activeIndex()"
+          [class.opacity-0]="i !== activeIndex()"
+          [class.pointer-events-none]="i !== activeIndex()"
+          [attr.inert]="i === activeIndex() ? null : ''"
+          role="group"
+          aria-roledescription="slide"
+          [attr.aria-label]="i + 1 + ' of ' + movies().length"
+        >
+          <img
+            [src]="backdropUrl(movie.backdrop_path)"
+            alt=""
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <!-- Dark gradients so the white text is easy to read -->
+          <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent"></div>
+
+          <div class="relative flex h-full max-w-2xl flex-col justify-end gap-4 px-6 pb-16 pt-6 sm:px-10">
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">
+              Trending this week · #{{ i + 1 }}
+            </p>
+            <h2 class="text-4xl font-extrabold text-white sm:text-5xl">{{ movie.title }}</h2>
+
+            <!-- Rating and release year -->
+            <p class="flex items-center gap-3 text-sm text-slate-200">
+              <app-rating-badge [rating]="movie.vote_average" />
+              <span>{{ movie.release_date?.slice(0, 4) }}</span>
+            </p>
+
+            <p class="line-clamp-3 text-slate-200">{{ movie.overview }}</p>
+
+            <div class="flex gap-3">
+              <a
+                [routerLink]="['/movies', movie.id]"
+                class="rounded-lg bg-accent px-5 py-2 font-semibold text-white transition hover:bg-accent-hover"
+              >
+                View details
+              </a>
+              <a
+                routerLink="/movies"
+                class="rounded-lg bg-white/20 px-5 py-2 font-semibold text-white transition hover:bg-white/30"
+              >
+                Browse all
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Previous / next arrows (hidden on phones, where you can swipe) -->
+    @if (movies().length > 1) {
+      <button
+        type="button"
+        (click)="previous()"
+        aria-label="Previous slide"
+        class="absolute left-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-2xl text-white backdrop-blur transition hover:bg-accent md:flex"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        (click)="next()"
+        aria-label="Next slide"
+        class="absolute right-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-2xl text-white backdrop-blur transition hover:bg-accent md:flex"
+      >
+        ›
+      </button>
+
+      <!-- Dots and the pause button -->
+      <div class="absolute bottom-5 left-6 z-10 flex items-center gap-3 sm:left-10">
+        <div class="flex items-center gap-2">
+          @for (movie of movies(); track movie.id; let i = $index) {
+            <button
+              type="button"
+              (click)="goTo(i)"
+              [attr.aria-label]="'Go to slide ' + (i + 1) + ': ' + movie.title"
+              [attr.aria-current]="i === activeIndex() ? 'true' : null"
+              [class]="i === activeIndex() ? 'w-8 bg-accent' : 'w-3 bg-white/40 hover:bg-white/70'"
+              class="h-3 rounded-full transition-all"
+            ></button>
+          }
+        </div>
+
+        <button
+          type="button"
+          (click)="togglePause()"
+          [attr.aria-label]="userPaused() ? 'Start autoplay' : 'Pause autoplay'"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-xs text-white backdrop-blur transition hover:bg-accent"
+        >
+          {{ userPaused() ? '▶' : '⏸' }}
+        </button>
+      </div>
+    }
+  </section>
+}

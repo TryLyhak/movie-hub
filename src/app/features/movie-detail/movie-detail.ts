@@ -15,6 +15,7 @@ import { MovieService } from '../../core/services/movie.service';
 import { PersonService } from '../../core/services/person.service';
 import { WatchlistService } from '../../core/services/watchlist.service';
 import { MovieRow } from '../../shared/components/movie-row/movie-row';
+import { BackButton } from '../../shared/components/back-button/back-button';
 
 
 @Component({
@@ -28,7 +29,8 @@ import { MovieRow } from '../../shared/components/movie-row/movie-row';
     EmptyState,
     ErrorState,
     MovieRow,
-  ],
+    BackButton
+],
   templateUrl: './movie-detail.html',
 })
 export class MovieDetail {
