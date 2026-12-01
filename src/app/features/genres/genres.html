@@ -3,7 +3,11 @@
   <p class="mb-6 text-muted">Pick a genre to discover movies.</p>
 
   @if (isLoading()) {
-    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" role="status" aria-label="Loading">
+    <div
+      class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
+      role="status"
+      aria-label="Loading"
+    >
       @for (item of placeholders; track $index) {
         <div class="h-28 animate-pulse rounded-xl bg-card"></div>
       }
@@ -17,7 +21,10 @@
           [routerLink]="['/genres', genre.id]"
           class="flex h-28 flex-col items-center justify-center gap-2 rounded-xl bg-card p-4 text-center transition hover:-translate-y-1 hover:bg-accent"
         >
-          <span class="text-3xl" aria-hidden="true">{{ iconFor(genre.name) }}</span>
+          <ng-container
+            [ngComponentOutlet]="iconFor(genre.name)"
+            [ngComponentOutletInputs]="iconInputs"
+          />
           <span class="font-semibold text-white">{{ genre.name }}</span>
         </a>
       }

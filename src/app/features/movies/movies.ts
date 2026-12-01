@@ -11,6 +11,16 @@ import { MovieCard } from '../../shared/components/movie-card/movie-card';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { LoadingSkeleton } from '../../shared/components/loading-skeleton/.loading-skeleton';
+import {
+  LucideClapperboard,
+  LucideFilm,
+  LucideFlame,
+  LucidePopcorn,
+  LucideSearch,
+  LucideStar,
+  LucideTicket,
+  LucideX,
+} from '@lucide/angular';
 
 const MAX_PAGE = 500; // TMDB does not allow pages above 500
 const FIRST_YEAR = 1950; // the oldest year in the year dropdown
@@ -21,7 +31,21 @@ type FilterKey = 'genre' | 'sort' | 'year' | 'rating';
 
 @Component({
   selector: 'app-movies',
-  imports: [RouterLink, MovieCard, LoadingSkeleton, EmptyState, ErrorState],
+  imports: [
+    RouterLink,
+    MovieCard,
+    LoadingSkeleton,
+    EmptyState,
+    ErrorState,
+    LucideClapperboard,
+    LucideFilm,
+    LucideFlame,
+    LucidePopcorn,
+    LucideSearch,
+    LucideStar,
+    LucideTicket,
+    LucideX,
+  ],
   templateUrl: './movies.html',
 })
 export class Movies {

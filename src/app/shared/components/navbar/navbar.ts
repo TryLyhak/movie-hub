@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FavoritesService } from '../../../core/services/favorite.service';
 import { WatchlistService } from '../../../core/services/watchlist.service';
+import { LucideMenu, LucideSearch, LucideX } from '@lucide/angular';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LucideMenu, LucideSearch, LucideX],
   templateUrl: './navbar.html',
 })
 export class Navbar {

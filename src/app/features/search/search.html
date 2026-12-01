@@ -8,10 +8,11 @@
   <!-- Show exactly one of: prompt, loading, error, results, or nothing found -->
   @if (!query()) {
     <app-empty-state
-      icon="🔍"
       title="Search for a movie"
       message="Type a title above and press Enter. Suggestions appear as you type."
-    />
+    >
+      <svg lucideSearch empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
+    </app-empty-state>
   } @else if (isLoading()) {
     <app-loading-skeleton [count]="10" />
   } @else if (errorMessage(); as message) {
@@ -49,9 +50,17 @@
     </nav>
   } @else {
     <app-empty-state
-      icon="🎞️"
       title="No movies found"
-      [message]="'We found nothing for “' + query() + '”. Check the spelling or try a different title.'"
-    />
+      [message]="
+        'We found nothing for “' + query() + '”. Check the spelling or try a different title.'
+      "
+    >
+      <svg
+        lucideClapperboard
+        empty-state-icon
+        class="h-12 w-12 text-accent"
+        aria-hidden="true"
+      ></svg>
+    </app-empty-state>
   }
 </div>

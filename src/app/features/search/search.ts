@@ -12,6 +12,7 @@ import { SearchBox } from '../../shared/components/search-box/search-box';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { LoadingSkeleton } from '../../shared/components/loading-skeleton/.loading-skeleton';
+import { LucideClapperboard, LucideSearch } from '@lucide/angular';
 
 const MAX_PAGE = 500; // TMDB does not allow pages above 500
 
@@ -20,7 +21,16 @@ const NO_RESULTS: MovieResponse = { page: 1, results: [], total_pages: 1, total_
 
 @Component({
   selector: 'app-search',
-  imports: [DecimalPipe, MovieCard, SearchBox, LoadingSkeleton, EmptyState, ErrorState],
+  imports: [
+    DecimalPipe,
+    MovieCard,
+    SearchBox,
+    LoadingSkeleton,
+    EmptyState,
+    ErrorState,
+    LucideClapperboard,
+    LucideSearch,
+  ],
   templateUrl: './search.html',
 })
 export class Search {

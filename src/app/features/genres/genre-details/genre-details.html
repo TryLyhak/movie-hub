@@ -1,8 +1,15 @@
 <div class="mx-auto max-w-7xl p-6">
-  <a routerLink="/genres" class="text-sm text-muted transition hover:text-white">← All genres</a>
+  <a
+    routerLink="/genres"
+    class="inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+  >
+    <svg lucideArrowLeft class="h-4 w-4" aria-hidden="true"></svg>
+    All genres
+  </a>
 
   @if (isUnknownGenre()) {
-    <app-empty-state icon="🤷" title="Genre not found" message="This genre does not exist.">
+    <app-empty-state title="Genre not found" message="This genre does not exist.">
+      <svg lucideCircleHelp empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
       <a
         routerLink="/genres"
         class="rounded-lg bg-accent px-5 py-2 font-semibold text-white transition hover:bg-accent-hover"
@@ -62,10 +69,11 @@
       </nav>
     } @else {
       <app-empty-state
-        icon="🎬"
         title="No movies found"
         message="There are no movies for this genre right now."
-      />
+      >
+        <svg lucideFilm empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
+      </app-empty-state>
     }
   }
 </div>

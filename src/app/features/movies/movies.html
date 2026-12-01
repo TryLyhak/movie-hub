@@ -1,10 +1,28 @@
 <div class="mx-auto max-w-7xl p-6">
   <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <h1 class="text-3xl font-bold text-white">
+      <h1 class="flex items-center gap-2 text-3xl font-bold text-white">
         @if (hasFilters()) {
-          Discover Movies 🎞️
+          <svg lucideFilm class="h-7 w-7" aria-hidden="true"></svg>
+          Discover Movies
         } @else {
+          @switch (currentCategory().icon) {
+            @case ('flame') {
+              <svg lucideFlame class="h-7 w-7" aria-hidden="true"></svg>
+            }
+            @case ('clapperboard') {
+              <svg lucideClapperboard class="h-7 w-7" aria-hidden="true"></svg>
+            }
+            @case ('popcorn') {
+              <svg lucidePopcorn class="h-7 w-7" aria-hidden="true"></svg>
+            }
+            @case ('ticket') {
+              <svg lucideTicket class="h-7 w-7" aria-hidden="true"></svg>
+            }
+            @case ('star') {
+              <svg lucideStar class="h-7 w-7" aria-hidden="true"></svg>
+            }
+          }
           {{ currentCategory().title }}
         }
       </h1>
@@ -13,8 +31,12 @@
       }
     </div>
 
-    <a routerLink="/search" class="text-sm text-muted transition hover:text-white">
-      🔍 Search by title
+    <a
+      routerLink="/search"
+      class="inline-flex items-center gap-2 text-sm text-muted transition hover:text-white"
+    >
+      <svg lucideSearch class="h-4 w-4" aria-hidden="true"></svg>
+      Search by title
     </a>
   </header>
 
@@ -61,7 +83,9 @@
       >
         <option value="" [selected]="sortKey() === null">Default order</option>
         @for (option of sortOptions; track option.key) {
-          <option [value]="option.key" [selected]="option.key === sortKey()">{{ option.label }}</option>
+          <option [value]="option.key" [selected]="option.key === sortKey()">
+            {{ option.label }}
+          </option>
         }
       </select>
     </div>
@@ -81,7 +105,10 @@
     </div>
 
     <div>
-      <label for="filter-rating" class="mb-1 block text-xs text-muted">Minimum rating</label>
+      <label for="filter-rating" class="mb-1 flex items-center gap-1 text-xs text-muted">
+        <svg lucideStar class="h-3 w-3" aria-hidden="true"></svg>
+        Minimum rating
+      </label>
       <select
         id="filter-rating"
         (change)="onFilterChange('rating', $event)"
@@ -89,7 +116,7 @@
       >
         <option value="" [selected]="minRating() === null">Any rating</option>
         @for (item of ratingOptions; track item) {
-          <option [value]="item" [selected]="item === minRating()">{{ item }}+ ⭐</option>
+          <option [value]="item" [selected]="item === minRating()">{{ item }}+</option>
         }
       </select>
     </div>
@@ -98,9 +125,10 @@
       <button
         type="button"
         (click)="clearFilters()"
-        class="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+        class="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
       >
-        ✕ Clear filters
+        <svg lucideX class="h-4 w-4" aria-hidden="true"></svg>
+        Clear filters
       </button>
     }
   </section>
@@ -138,10 +166,15 @@
     </nav>
   } @else {
     <app-empty-state
-      icon="🎞️"
       title="No movies match"
       message="Try removing a filter, a lower minimum rating, or a different year."
     >
+      <svg
+        lucideClapperboard
+        empty-state-icon
+        class="h-12 w-12 text-accent"
+        aria-hidden="true"
+      ></svg>
       @if (hasFilters()) {
         <button
           type="button"

@@ -1,12 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { LucideStar } from '@lucide/angular';
 
 @Component({
   selector: 'app-rating-badge',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, LucideStar],
   template: `
     <span [class]="badgeClass()">
-      ⭐
+      <svg lucideStar class="h-3 w-3 fill-current" aria-hidden="true"></svg>
       @if (rating() > 0) {
         {{ rating() | number: '1.1-1' }}
       } @else {

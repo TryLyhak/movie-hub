@@ -1,36 +1,59 @@
-import { Component, inject, signal } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { Component, inject, signal, Type } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { MovieService } from '../../core/services/movie.service';
 import { Genre } from '../../core/models/movie.model';
 import { ErrorState } from '../../shared/components/error-state/error-state';
+import {
+  LucideAudioLines,
+  LucideClapperboard,
+  LucideCompass,
+  LucideDrama,
+  LucideFingerprintPattern,
+  LucideGhost,
+  LucideHatGlasses,
+  LucideHeart,
+  LucideIconBase,
+  LucideLandmark,
+  LucidePalette,
+  LucideRocket,
+  LucideSearch,
+  LucideShield,
+  LucideSiren,
+  LucideShapes,
+  LucideSwords,
+  LucideTheater,
+  LucideTv,
+  LucideUsersRound,
+  LucideWandSparkles,
+} from '@lucide/angular';
 
-// An emoji for each genre name (unknown genres get 🎬)
-const GENRE_ICONS: Record<string, string> = {
-  Action: '💥',
-  Adventure: '🧭',
-  Animation: '🎨',
-  Comedy: '😂',
-  Crime: '🕵️',
-  Documentary: '🎥',
-  Drama: '🎭',
-  Family: '👨‍👩‍👧',
-  Fantasy: '🧙',
-  History: '🏛️',
-  Horror: '👻',
-  Music: '🎵',
-  Mystery: '🔍',
-  Romance: '❤️',
-  'Science Fiction': '🚀',
-  'TV Movie': '📺',
-  Thriller: '😱',
-  War: '⚔️',
-  Western: '🤠',
+const GENRE_ICONS: Record<string, Type<LucideIconBase>> = {
+  Action: LucideSwords,
+  Adventure: LucideCompass,
+  Animation: LucidePalette,
+  Comedy: LucideTheater,
+  Crime: LucideFingerprintPattern,
+  Documentary: LucideClapperboard,
+  Drama: LucideDrama,
+  Family: LucideUsersRound,
+  Fantasy: LucideWandSparkles,
+  History: LucideLandmark,
+  Horror: LucideGhost,
+  Music: LucideAudioLines,
+  Mystery: LucideSearch,
+  Romance: LucideHeart,
+  'Science Fiction': LucideRocket,
+  'TV Movie': LucideTv,
+  Thriller: LucideSiren,
+  War: LucideShield,
+  Western: LucideHatGlasses,
 };
 
 @Component({
   selector: 'app-genres',
-  imports: [RouterLink, ErrorState],
+  imports: [NgComponentOutlet, RouterLink, ErrorState],
   templateUrl: './genres.html',
 })
 export class Genres {
@@ -42,6 +65,7 @@ export class Genres {
 
   // 12 empty boxes shown as a loading placeholder
   placeholders = Array.from({ length: 12 });
+  iconInputs = { class: 'h-8 w-8 text-accent', size: 32 };
 
   constructor() {
     this.loadGenres();
@@ -64,7 +88,7 @@ export class Genres {
     });
   }
 
-  iconFor(name: string): string {
-    return GENRE_ICONS[name] ?? '🎬';
+  iconFor(name: string): Type<LucideIconBase> {
+    return GENRE_ICONS[name] ?? LucideShapes;
   }
 }

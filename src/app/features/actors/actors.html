@@ -4,7 +4,10 @@
       @if (searchText()) {
         Results for "{{ searchText() }}"
       } @else {
-        Popular Actors 🌟
+        <span class="inline-flex items-center gap-2">
+          <svg lucideStar class="h-6 w-6" aria-hidden="true"></svg>
+          Popular Actors
+        </span>
       }
     </h1>
 
@@ -62,10 +65,8 @@
       </button>
     </nav>
   } @else {
-    <app-empty-state
-      icon="🔍"
-      title="No actors found"
-      message="Try a different name or check your spelling."
-    />
+    <app-empty-state title="No actors found" message="Try a different name or check your spelling.">
+      <svg lucideSearch empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
+    </app-empty-state>
   }
 </div>

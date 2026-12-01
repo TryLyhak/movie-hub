@@ -12,6 +12,7 @@ import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../../shared/components/error-state/error-state';
 import { ApiError } from '../../../core/models/api-error.model';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { LucideUserRound } from '@lucide/angular';
 
 // How many movies to show before the "Show all" button
 const FILMOGRAPHY_PREVIEW = 15;
@@ -20,7 +21,7 @@ const LONG_BIOGRAPHY = 600;
 
 @Component({
   selector: 'app-actor-details',
-  imports: [RouterLink, DatePipe, MovieRow, EmptyState, ErrorState, BackButton],
+  imports: [RouterLink, DatePipe, MovieRow, EmptyState, ErrorState, BackButton, LucideUserRound],
   templateUrl: './actor-details.html',
 })
 export class ActorDetails {

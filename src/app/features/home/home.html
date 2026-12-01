@@ -13,6 +13,7 @@
     @for (category of categories; track category.key) {
       <app-movie-row
         [title]="category.title"
+        [titleIcon]="category.icon"
         [movies]="lists()[category.key]"
         [category]="category.key"
       />

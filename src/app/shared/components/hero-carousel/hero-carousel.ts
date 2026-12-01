@@ -4,13 +4,21 @@ import { RouterLink } from '@angular/router';
 import { MovieService } from '../../../core/services/movie.service';
 import { Movie } from '../../../core/models/movie.model';
 import { RatingBadge } from '../rating-badge/rating-badge';
+import { LucideChevronLeft, LucideChevronRight, LucidePause, LucidePlay } from '@lucide/angular';
 
 const SLIDE_INTERVAL_MS = 3000; // time each slide stays on screen
 const SWIPE_DISTANCE_PX = 50; // how far a finger must move to count as a swipe
 
 @Component({
   selector: 'app-hero-carousel',
-  imports: [RouterLink, RatingBadge],
+  imports: [
+    RouterLink,
+    RatingBadge,
+    LucideChevronLeft,
+    LucideChevronRight,
+    LucidePause,
+    LucidePlay,
+  ],
   templateUrl: './hero-carousel.html',
   // Listen for the browser tab being hidden or shown
   host: { '(document:visibilitychange)': 'onVisibilityChange()' },

@@ -1,16 +1,18 @@
 import { Component, inject, input } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { LucideArrowLeft } from '@lucide/angular';
 
 @Component({
   selector: 'app-back-button',
+  imports: [LucideArrowLeft],
   template: `
     <button
       type="button"
       (click)="goBack()"
       class="inline-flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
-      <span aria-hidden="true">←</span>
+      <svg lucideArrowLeft class="h-4 w-4" aria-hidden="true"></svg>
       {{ label() }}
     </button>
   `,

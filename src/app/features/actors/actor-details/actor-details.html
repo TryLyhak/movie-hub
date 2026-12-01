@@ -11,7 +11,8 @@
     </div>
   </div>
 } @else if (notFound()) {
-  <app-empty-state icon="🧑‍🎤" title="Actor not found" message="This person does not exist or was removed.">
+  <app-empty-state title="Actor not found" message="This person does not exist or was removed.">
+    <svg lucideUserRound empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
     <a
       routerLink="/actors"
       class="rounded-lg bg-accent px-5 py-2 font-semibold text-white transition hover:bg-accent-hover"
@@ -24,12 +25,14 @@
 } @else if (person(); as p) {
   <article>
     <!-- Photo and personal information -->
-        <!-- Back button: top-left of the page -->
+    <!-- Back button: top-left of the page -->
     <div class="mx-auto max-w-7xl px-6 pt-6 md:px-10 md:pt-10">
       <app-back-button fallback="/actors" />
     </div>
 
-    <section class="mx-auto flex max-w-7xl flex-col gap-8 px-6 pb-6 pt-4 md:flex-row md:px-10 md:pb-10 md:pt-6">
+    <section
+      class="mx-auto flex max-w-7xl flex-col gap-8 px-6 pb-6 pt-4 md:flex-row md:px-10 md:pb-10 md:pt-6"
+    >
       <img
         [src]="photoUrl(p.profile_path)"
         [alt]="p.name"
@@ -37,10 +40,6 @@
       />
 
       <div class="flex-1 space-y-4">
-        <!-- <a routerLink="/actors" class="text-sm text-muted transition hover:text-white">
-          ← All actors
-        </a> -->
-
         <h1 class="text-4xl font-extrabold">{{ p.name }}</h1>
 
         <!-- Personal facts -->
@@ -114,7 +113,7 @@
 
     <!-- Known for: the most popular movies -->
     @if (knownFor().length > 0) {
-      <app-movie-row title="⭐ Known For" [movies]="knownFor()" />
+      <app-movie-row title="Known For" titleIcon="star" [movies]="knownFor()" />
     }
 
     <!-- Full filmography -->

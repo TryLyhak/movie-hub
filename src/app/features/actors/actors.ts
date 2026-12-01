@@ -3,16 +3,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subject, catchError, debounceTime, distinctUntilChanged, of, switchMap, tap } from 'rxjs';
 
-
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { LoadingSkeleton } from '../../shared/components/loading-skeleton/.loading-skeleton';
 import { PersonService } from '../../core/services/person.service';
 import { Person } from '../../core/models/personal.model';
+import { LucideSearch, LucideStar } from '@lucide/angular';
 
 @Component({
   selector: 'app-actors',
-  imports: [RouterLink, LoadingSkeleton, EmptyState, ErrorState],
+  imports: [RouterLink, LoadingSkeleton, EmptyState, ErrorState, LucideSearch, LucideStar],
   templateUrl: './actors.html',
 })
 export class Actors {

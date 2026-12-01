@@ -6,10 +6,11 @@ import { MovieService } from '../../../core/services/movie.service';
 import { FavoritesService } from '../../../core/services/favorite.service';
 import { WatchlistService } from '../../../core/services/watchlist.service';
 import { RatingBadge } from '../rating-badge/rating-badge';
+import { LucideHeart } from '@lucide/angular';
 
 @Component({
   selector: 'app-movie-card',
-  imports: [RouterLink, RatingBadge],
+  imports: [RouterLink, RatingBadge, LucideHeart],
   templateUrl: './movie-card.html',
 })
 export class MovieCard {

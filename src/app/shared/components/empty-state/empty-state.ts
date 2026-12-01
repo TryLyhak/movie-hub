@@ -4,7 +4,7 @@ import { Component, input } from '@angular/core';
   selector: 'app-empty-state',
   template: `
     <div class="flex flex-col items-center px-4 py-20 text-center">
-      <span class="text-5xl" aria-hidden="true">{{ icon() }}</span>
+      <ng-content select="[empty-state-icon]" />
       <h2 class="mt-4 text-xl font-semibold text-white">{{ title() }}</h2>
 
       @if (message()) {
@@ -19,7 +19,6 @@ import { Component, input } from '@angular/core';
   `,
 })
 export class EmptyState {
-  icon = input('🎬');
   title = input.required<string>();
   message = input('');
 }

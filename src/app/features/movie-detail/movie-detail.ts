@@ -16,7 +16,15 @@ import { PersonService } from '../../core/services/person.service';
 import { WatchlistService } from '../../core/services/watchlist.service';
 import { MovieRow } from '../../shared/components/movie-row/movie-row';
 import { BackButton } from '../../shared/components/back-button/back-button';
-
+import {
+  LucideBookmarkCheck,
+  LucideBookmarkPlus,
+  LucideCalendarDays,
+  LucideClapperboard,
+  LucideClock,
+  LucideHeart,
+  LucidePlay,
+} from '@lucide/angular';
 
 @Component({
   selector: 'app-movie-detail',
@@ -29,8 +37,15 @@ import { BackButton } from '../../shared/components/back-button/back-button';
     EmptyState,
     ErrorState,
     MovieRow,
-    BackButton
-],
+    BackButton,
+    LucideBookmarkCheck,
+    LucideBookmarkPlus,
+    LucideCalendarDays,
+    LucideClapperboard,
+    LucideClock,
+    LucideHeart,
+    LucidePlay,
+  ],
   templateUrl: './movie-detail.html',
 })
 export class MovieDetail {

@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { LucideSearch, LucideX } from '@lucide/angular';
 import { Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 
 import { MovieService } from '../../../core/services/movie.service';
@@ -23,7 +24,7 @@ let nextBoxId = 0; // gives every search box its own id for accessibility
 
 @Component({
   selector: 'app-search-box',
-  imports: [RouterLink],
+  imports: [RouterLink, LucideSearch, LucideX],
   templateUrl: './search-box.html',
   // Listen for clicks anywhere on the page, so we can close the dropdown
   host: { '(document:click)': 'onDocumentClick($event)' },

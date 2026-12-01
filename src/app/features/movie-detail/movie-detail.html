@@ -1,6 +1,11 @@
 @if (isLoading()) {
   <!-- Loading skeleton shaped like the page -->
-  <div class="mx-auto max-w-7xl animate-pulse p-6 md:p-10" role="status" aria-label="Loading">
+  <!-- <div class="mx-auto max-w-7xl animate-pulse p-6 md:p-10" role="status" aria-label="Loading"> -->
+  <div
+    class="mx-auto min-h-screen max-w-7xl animate-pulse p-6 md:p-10"
+    role="status"
+    aria-label="Loading"
+  >
     <div class="flex flex-col gap-8 md:flex-row">
       <div class="aspect-[2/3] w-full max-w-64 rounded-xl bg-card"></div>
       <div class="flex-1 space-y-4">
@@ -11,11 +16,8 @@
     </div>
   </div>
 } @else if (notFound()) {
-  <app-empty-state
-    icon="🎞️"
-    title="Movie not found"
-    message="This movie does not exist or was removed."
-  >
+  <app-empty-state title="Movie not found" message="This movie does not exist or was removed.">
+    <svg lucideClapperboard empty-state-icon class="h-12 w-12 text-accent" aria-hidden="true"></svg>
     <a
       routerLink="/movies"
       class="rounded-lg bg-accent px-5 py-2 font-semibold text-white transition hover:bg-accent-hover"
@@ -30,9 +32,16 @@
     <!-- Header: backdrop, poster and main information -->
     <section class="relative overflow-hidden">
       @if (m.backdrop_path) {
-        <img
+        <!-- <img
           [src]="backdropUrl(m.backdrop_path)"
           alt=""
+          class="absolute inset-0 h-full w-full object-cover opacity-30"
+        /> -->
+        <img
+          [src]="backdropUrl(m.backdrop_path)"
+          sizes="100vw"
+          alt=""
+          decoding="async"
           class="absolute inset-0 h-full w-full object-cover opacity-30"
         />
       }
@@ -47,17 +56,23 @@
         class="relative mx-auto flex max-w-7xl flex-col gap-8 px-6 pb-6 pt-4 md:flex-row md:px-10 md:pb-10 md:pt-6"
       >
         <!-- Left column: the back button sits on top of the poster -->
-        <img
+        <!-- <img
           [src]="posterUrl(m.poster_path)"
           [alt]="m.title + ' poster'"
           class="w-full max-w-64 self-center rounded-xl shadow-2xl md:self-start"
+        /> -->
+        <!-- width and height tell the browser the image shape before it loads, so nothing jumps -->
+        <img
+          [src]="posterUrl(m.poster_path)"
+          [alt]="m.title + ' poster'"
+          width="500"
+          height="750"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[2/3] w-full max-w-64 self-center rounded-xl bg-card object-cover shadow-2xl md:self-start"
         />
 
         <div class="flex-1 space-y-4">
-          <!-- <a routerLink="/movies" class="text-sm text-muted transition hover:text-white">
-            ← Back to movies
-          </a> -->
-
           <h1 class="text-4xl font-extrabold">
             {{ m.title }}
             @if (m.release_date) {
@@ -73,9 +88,15 @@
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-200">
             <app-rating-badge [rating]="m.vote_average" />
             <span>{{ m.vote_count | number }} votes</span>
-            <span>⏱ {{ m.runtime | runtime }}</span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg lucideClock class="h-4 w-4 text-muted" aria-hidden="true"></svg>
+              {{ m.runtime | runtime }}
+            </span>
             @if (m.release_date) {
-              <span>📅 {{ m.release_date | date: 'longDate' }}</span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg lucideCalendarDays class="h-4 w-4 text-muted" aria-hidden="true"></svg>
+                {{ m.release_date | date: 'longDate' }}
+              </span>
             }
             @if (m.status) {
               <span class="rounded bg-white/10 px-2 py-0.5">{{ m.status }}</span>
@@ -103,25 +124,38 @@
             <button
               type="button"
               (click)="FavoritesService.toggleFavorite(m)"
-              class="rounded-lg bg-card px-4 py-2 font-semibold transition hover:bg-white/20"
+              class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2 font-semibold transition hover:bg-white/20"
             >
-              {{ FavoritesService.isFavorite(m.id) ? '❤️ In favorites' : '🤍 Add to favorites' }}
+              <svg
+                lucideHeart
+                class="h-4 w-4"
+                [class.fill-red-500]="FavoritesService.isFavorite(m.id)"
+                [class.text-red-500]="FavoritesService.isFavorite(m.id)"
+                aria-hidden="true"
+              ></svg>
+              {{ FavoritesService.isFavorite(m.id) ? 'In favorites' : 'Add to favorites' }}
             </button>
             <button
               type="button"
               (click)="watchlistService.toggle(m)"
-              class="rounded-lg bg-card px-4 py-2 font-semibold transition hover:bg-white/20"
+              class="inline-flex items-center gap-2 rounded-lg bg-card px-4 py-2 font-semibold transition hover:bg-white/20"
             >
-              {{ watchlistService.isInWatchlist(m.id) ? '✅ In watchlist' : '📌 Add to watchlist' }}
+              @if (watchlistService.isInWatchlist(m.id)) {
+                <svg lucideBookmarkCheck class="h-4 w-4" aria-hidden="true"></svg>
+              } @else {
+                <svg lucideBookmarkPlus class="h-4 w-4" aria-hidden="true"></svg>
+              }
+              {{ watchlistService.isInWatchlist(m.id) ? 'In watchlist' : 'Add to watchlist' }}
             </button>
 
             @if (trailer()) {
               <button
                 type="button"
                 (click)="playTrailer()"
-                class="rounded-lg bg-accent px-4 py-2 font-semibold transition hover:bg-accent-hover"
+                class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-semibold transition hover:bg-accent-hover"
               >
-                ▶ Watch trailer
+                <svg lucidePlay class="h-4 w-4" aria-hidden="true"></svg>
+                Watch trailer
               </button>
             }
           </div>
@@ -167,18 +201,27 @@
               [attr.aria-label]="'Play ' + t.name"
               class="group relative h-full w-full"
             >
-              <img
+              <!-- <img
                 [src]="trailerThumbnail(t.key)"
                 [alt]="t.name"
                 class="h-full w-full object-cover"
-              />
+              /> -->
+              <!-- The movie's own backdrop: no request goes to YouTube until the user clicks play -->
+              @if (m.backdrop_path) {
+                <img
+                  [src]="backdropUrl(m.backdrop_path)"
+                  alt=""
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              }
               <span
                 class="absolute inset-0 flex items-center justify-center bg-black/40 transition group-hover:bg-black/20"
               >
                 <span
                   class="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-2xl"
                 >
-                  ▶
+                  <svg lucidePlay class="h-7 w-7 fill-current" aria-hidden="true"></svg>
                 </span>
               </span>
             </button>
@@ -219,10 +262,10 @@
     <!-- Similar and recommended movies -->
     <div class="py-4">
       @if (similar().length > 0) {
-        <app-movie-row title="🎞️ Similar Movies" [movies]="similar()" />
+        <app-movie-row title="Similar Movies" titleIcon="film" [movies]="similar()" />
       }
       @if (recommended().length > 0) {
-        <app-movie-row title="👍 Recommended For You" [movies]="recommended()" />
+        <app-movie-row title="Recommended For You" titleIcon="thumbs-up" [movies]="recommended()" />
       }
     </div>
   </article>

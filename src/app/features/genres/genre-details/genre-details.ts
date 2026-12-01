@@ -11,10 +11,20 @@ import { MovieCard } from '../../../shared/components/movie-card/movie-card';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../../shared/components/error-state/error-state';
 import { LoadingSkeleton } from '../../../shared/components/loading-skeleton/.loading-skeleton';
+import { LucideArrowLeft, LucideCircleHelp, LucideFilm } from '@lucide/angular';
 
 @Component({
   selector: 'app-genre-details',
-  imports: [RouterLink, MovieCard, LoadingSkeleton, EmptyState, ErrorState],
+  imports: [
+    RouterLink,
+    MovieCard,
+    LoadingSkeleton,
+    EmptyState,
+    ErrorState,
+    LucideArrowLeft,
+    LucideCircleHelp,
+    LucideFilm,
+  ],
   templateUrl: './genre-details.html',
 })
 export class GenreDetails {

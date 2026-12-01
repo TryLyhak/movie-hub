@@ -1,6 +1,31 @@
 <section class="mb-10">
   <div class="mb-3 flex items-end justify-between px-6">
-    <h2 class="text-2xl font-bold text-white">{{ title() }}</h2>
+    <h2 class="flex items-center gap-2 text-2xl font-bold text-white">
+      @switch (titleIcon()) {
+        @case ('clapperboard') {
+          <svg lucideClapperboard class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('film') {
+          <svg lucideFilm class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('flame') {
+          <svg lucideFlame class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('popcorn') {
+          <svg lucidePopcorn class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('star') {
+          <svg lucideStar class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('thumbs-up') {
+          <svg lucideThumbsUp class="h-5 w-5" aria-hidden="true"></svg>
+        }
+        @case ('ticket') {
+          <svg lucideTicket class="h-5 w-5" aria-hidden="true"></svg>
+        }
+      }
+      {{ title() }}
+    </h2>
 
     @if (category()) {
       <!-- Opens /movies?category=... -->
@@ -9,7 +34,8 @@
         [queryParams]="{ category: category() }"
         class="text-sm text-muted transition hover:text-white"
       >
-        See all →
+        See all
+        <svg lucideArrowRight class="ml-1 inline h-4 w-4" aria-hidden="true"></svg>
       </a>
     }
   </div>

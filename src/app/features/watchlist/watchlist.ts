@@ -5,12 +5,28 @@ import { MovieService } from '../../core/services/movie.service';
 import { WatchlistService } from '../../core/services/watchlist.service';
 import { RatingBadge } from '../../shared/components/rating-badge/rating-badge';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
+import {
+  LucideBookmark,
+  LucideCircleCheck,
+  LucideCircleCheckBig,
+  LucideEye,
+  LucideX,
+} from '@lucide/angular';
 
 type WatchFilter = 'all' | 'watched' | 'unwatched';
 
 @Component({
   selector: 'app-watchlist',
-  imports: [RouterLink, RatingBadge, EmptyState],
+  imports: [
+    RouterLink,
+    RatingBadge,
+    EmptyState,
+    LucideBookmark,
+    LucideCircleCheck,
+    LucideCircleCheckBig,
+    LucideEye,
+    LucideX,
+  ],
   templateUrl: './watchlist.html',
 })
 export class Watchlist {
